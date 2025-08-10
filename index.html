@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi amada Mary 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Animación del degradado */
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Brillo central */
+    .glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 70%);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* Corazones flotantes */
+    .heart {
+        position: absolute;
+        width: 25px;
+        height: 25px;
+        background: red;
+        transform: rotate(-45deg);
+        animation: floatHearts 10s linear infinite;
+        opacity: 0.6;
+    }
+
+    .heart:before, .heart:after {
+        content: "";
+        position: absolute;
+        width: 25px;
+        height: 25px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .heart:before {
+        top: -12.5px;
+        left: 0;
+    }
+
+    .heart:after {
+        left: 12.5px;
+        top: 0;
+    }
+
+    @keyframes floatHearts {
+        0% { transform: translateY(100vh) rotate(-45deg); opacity: 0; }
+        10% { opacity: 0.6; }
+        90% { opacity: 0.6; }
+        100% { transform: translateY(-10vh) rotate(-45deg); opacity: 0; }
+    }
+
+    /* Partículas */
+    .particle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 50%;
+        animation: sparkle 3s infinite;
+    }
+
+    @keyframes sparkle {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        50% { transform: translateY(-20px) scale(1.3); opacity: 0.6; }
+        100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* Cortina doble */
+    .curtain {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        z-index: 10;
+    }
+
+    .curtain-left, .curtain-right {
+        width: 50%;
+        height: 100%;
+        background: pink;
+        transition: transform 2s ease-in-out;
+    }
+
+    .curtain-left { transform-origin: left; }
+    .curtain-right { transform-origin: right; }
+
+    /* Cuerda centrada */
+    .rope {
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        cursor: grab;
+        z-index: 20;
+    }
+
+    .rope img {
+        width: 70px;
+        max-width: 100%;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    /* Contenido romántico */
+    .content {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        color: white;
+    }
+
+    .content h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 4em;
+        margin-top: 50px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Ventanas flotantes de frases */
+    .phrase {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.85);
+        color: #d6336c;
+        padding: 15px 20px;
+        border-radius: 15px;
+        font-size: 1.3em;
+        font-family: 'Great Vibes', cursive;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        animation: float 5s ease-in-out infinite alternate;
+        opacity: 0;
+        transition: opacity 1s ease;
+        max-width: 80%;
+        text-align: center;
+        z-index: 2;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0); }
+        to { transform: translateY(-20px); }
+    }
+
+    /* Ajustes móviles */
+    @media (max-width: 768px) {
+        .content h1 { font-size: 2.5em; }
+        .phrase { font-size: 1.1em; padding: 10px 15px; }
+        .rope img { width: 50px; }
+    }
+
+    @media (max-width: 480px) {
+        .content h1 { font-size: 2em; }
+        .phrase { font-size: 1em; }
+    }
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<!-- Música -->
+<audio id="loveMusic" src="dedicatoria.mp3" loop></audio>
+
+<!-- Cortina doble -->
+<div class="curtain" id="curtain">
+    <div class="curtain-left" id="curtainLeft"></div>
+    <div class="curtain-right" id="curtainRight"></div>
+    <div class="rope" id="rope">
+        <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" alt="Corazón">
+        <p style="color: #d6336c; font-weight: bold;">toca para iniciar 💖</p>
+    </div>
+</div>
+
+<!-- Contenido -->
+<div class="content" id="content">
+    <h1>Para ti, mi Mary 💕</h1>
+</div>
+
+<script>
+    const rope = document.getElementById('rope');
+    const curtainLeft = document.getElementById('curtainLeft');
+    const curtainRight = document.getElementById('curtainRight');
+    const content = document.getElementById('content');
+    const music = document.getElementById('loveMusic');
+
+    const phrases = [
+        "Eres lo mejor que me ha pasado 💖",
+        "Tu sonrisa ilumina mis días 🌞",
+        "Te amo más de lo que las palabras pueden decir ❤️",
+        "Eres mi razón para sonreír 😍",
+        "Mi corazón late solo por ti 💓",
+        "Cada momento contigo es un regalo 🎁",
+        "Te amo hoy, mañana y siempre 💍",
+        "Eres mi sueño hecho realidad ✨",
+        "Si pudiera darte algo, te daría la capacidad de verte como yo te veo 💎",
+        "Eres mi lugar favorito para estar 🏡",
+        "Gracias por existir y ser mía 💗",
+        "Contigo todo es mejor 🌸",
+        "No necesito un cuento de hadas, te tengo a ti 📖💖",
+        "Desde que llegaste, mi vida es perfecta 🌈",
+        "Tus abrazos son mi refugio 🤗",
+        "Tu voz es mi melodía favorita 🎶",
+        "Amarte es lo más bonito que me ha pasado 💕",
+        "Mi mundo eres tú 🌍",
+        "Cada beso tuyo es magia ✨",
+        "Cuando te miro, veo mi futuro 🥰",
+        "No importa dónde, contigo siempre es hogar 🏠",
+        "Eres el capítulo más hermoso de mi vida 📖",
+        "Eres mi estrella en la noche más oscura 🌟",
+        "Amarte me hace sentir vivo 💓",
+        "Quiero pasar mis días y noches contigo 🌙",
+        "Tú y yo, por siempre 💑",
+        "Mi destino eres tú 💌",
+        "Mi alma y la tuya están hechas para encontrarse ❤️",
+        "Eres la poesía que siempre quise escribir ✍️",
+        "Si la vida es un viaje, tú eres mi destino 🛤"
+    ];
+
+    function createParticles() {
+        for (let i = 0; i < 30; i++) {
+            let p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animationDelay = (Math.random() * 3) + 's';
+            document.body.appendChild(p);
+        }
+    }
+
+    function createHearts() {
+        for (let i = 0; i < 15; i++) {
+            let h = document.createElement('div');
+            h.className = 'heart';
+            h.style.left = Math.random() * 100 + '%';
+            h.style.animationDuration = (5 + Math.random() * 5) + 's';
+            h.style.animationDelay = (Math.random() * 5) + 's';
+            document.body.appendChild(h);
+        }
+    }
+
+    function showPhrases() {
+        setInterval(() => {
+            let text = phrases[Math.floor(Math.random() * phrases.length)];
+            let p = document.createElement('div');
+            p.className = "phrase";
+            p.innerText = text;
+            p.style.top = Math.random() * 80 + "%";
+            p.style.left = Math.random() * 80 + "%";
+            document.body.appendChild(p);
+            setTimeout(() => p.style.opacity = 1, 100);
+            setTimeout(() => {
+                p.style.opacity = 0;
+                setTimeout(() => p.remove(), 1000);
+            }, 5000);
+        }, 2000);
+    }
+
+    rope.addEventListener('click', () => {
+        curtainLeft.style.transform = "translateX(-100%)";
+        curtainRight.style.transform = "translateX(100%)";
+        setTimeout(() => {
+            document.getElementById('curtain').style.display = "none";
+            content.style.display = "block";
+            createParticles();
+            createHearts();
+            showPhrases();
+        }, 2000);
+        music.play();
+    });
+</script>
+
+</body>
+</html>
